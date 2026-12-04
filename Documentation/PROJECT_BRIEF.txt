@@ -1,0 +1,40 @@
+OWARE — THE AFRICAN STRATEGY GAME
+
+PROJECT OWNER
+Jason Amihere
+
+PROJECT VISION
+Build a premium digital Oware game that celebrates African heritage,
+strategy, craftsmanship and intellectual competition.
+
+GAME VARIANT
+Ghanaian Oware Abapa.
+
+VISUAL IDENTITY
+- African luxury aesthetic.
+- Authentic carved Ghanaian wooden Oware board.
+- Realistic natural seeds.
+- Subtle gold accents.
+- Warm, premium environment.
+- Elegant, restrained user interface.
+
+GAMEPLAY
+- Accurate Oware Abapa rules.
+- Two-player gameplay.
+- Human vs AI.
+- Strategic AI difficulty levels.
+- Correct capturing and feeding rules.
+- Match scoring and game-ending conditions.
+
+PLATFORM
+Desktop-first development, with future mobile compatibility.
+
+PROJECT PRINCIPLES
+- Authenticity over shortcuts.
+- Correct gameplay before visual polish.
+- Modular, maintainable architecture.
+- No fabricated cultural elements.
+- Thorough testing before release.
+
+PROJECT STATUS
+Development and project setup.
