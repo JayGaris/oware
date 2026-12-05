@@ -495,13 +495,14 @@
   }
 
   const screenRoutes = {
-    menu: { play: 'setup', statistics: 'statistics', history: 'history', settings: 'settings', puzzles: 'puzzles', rewards: 'rewards', learn: 'tutorial' },
+    menu: { play: 'setup', account: 'account', statistics: 'statistics', history: 'history', settings: 'settings', puzzles: 'puzzles', rewards: 'rewards', learn: 'tutorial' },
     setup: { back: 'menu', start: 'game' },
     game: { menu: 'menu', review: 'review' },
     statistics: { back: 'menu' },
     history: { back: 'menu', review: 'review' },
     settings: { back: 'menu' },
     rewards: { back: 'menu' },
+    account: { back: 'menu' },
     tutorial: { back: 'menu', start: 'game', practice: 'setup' },
     puzzles: { back: 'menu', play: 'puzzle' },
     puzzle: { back: 'puzzles' },
@@ -1474,7 +1475,7 @@
 
   function activateScreen(next, action) {
     currentScreen = transitionScreen(currentScreen, action);
-    const destinations = { menu: 'menu-screen', setup: 'setup-screen', statistics: 'statistics-screen', history: 'history-screen', settings: 'settings-screen', puzzles: 'puzzles-screen', rewards: 'rewards-screen', puzzle: 'puzzle-play-screen', review: 'review-screen' };
+    const destinations = { menu: 'menu-screen', setup: 'setup-screen', statistics: 'statistics-screen', history: 'history-screen', settings: 'settings-screen', puzzles: 'puzzles-screen', rewards: 'rewards-screen', account: 'account-screen', puzzle: 'puzzle-play-screen', review: 'review-screen' };
     Object.values(destinations).forEach((id) => { document.getElementById(id).hidden = id !== destinations[currentScreen]; });
     document.getElementById('tutorial-screen').hidden = currentScreen !== 'tutorial';
     document.getElementById('game-app').hidden = currentScreen !== 'game';
@@ -1493,6 +1494,7 @@
       history: document.querySelector('#history-screen .utility-back'),
       settings: document.querySelector('#settings-screen .utility-back'),
       rewards: document.querySelector('#rewards-screen .back-link'),
+      account: 'account-back',
       tutorial: 'tutorial-next',
       puzzles: 'daily-start', puzzle: 'puzzle-hint-button', review: 'review-back'
     };
@@ -1595,6 +1597,8 @@
   document.getElementById('menu-history').addEventListener('click', () => activateScreen('history-screen', 'history'));
   document.getElementById('menu-settings').addEventListener('click', () => activateScreen('settings-screen', 'settings'));
   document.getElementById('menu-rewards').addEventListener('click', () => activateScreen('rewards-screen', 'rewards'));
+  document.getElementById('menu-account').addEventListener('click', () => activateScreen('account-screen', 'account'));
+  document.getElementById('account-back').addEventListener('click', () => activateScreen('menu-screen', 'back'));
   document.getElementById('rewards-back').addEventListener('click', () => activateScreen('menu-screen', 'back'));
   document.querySelectorAll('.utility-back').forEach((button) => button.addEventListener('click', () => activateScreen('menu-screen', 'back')));
   document.getElementById('clear-history').addEventListener('click', () => {

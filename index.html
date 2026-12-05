@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#17120e">
   <meta name="description" content="Play Oware, the African strategy game. A handcrafted digital board for two players, created by Jason Mgbola Amihere.">
+  <meta name="oware-supabase-url" content="https://eecahwfqizeirjkprwzk.supabase.co">
+  <meta name="oware-supabase-publishable-key" content="sb_publishable_dPayP5DqUB5AE5K9D2qNlA_nwJ5vMWn">
   <title>OWARE — THE AFRICAN STRATEGY GAME</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -26,10 +28,103 @@
       <button class="menu-button" id="menu-history" type="button">Match history</button>
       <button class="menu-button" id="menu-settings" type="button">Settings</button>
       <button class="menu-button" id="menu-rewards" type="button">Daily rewards</button>
+      <button class="menu-button account-menu-button" id="menu-account" type="button"><span class="account-menu-label">Sign in</span><span aria-hidden="true">↗</span></button>
     </div>
     <p class="menu-footnote"><span>✳</span> TWO ROWS · FORTY-EIGHT SEEDS · ENDLESS FORESIGHT <span>✳</span></p>
     <footer class="menu-copyright">© 2026 OWARE. Created by Jason Mgbola Amihere.</footer>
   </section>
+
+  <section class="utility-screen account-screen" id="account-screen" hidden aria-labelledby="account-title">
+    <button class="back-link" id="account-back" type="button">← Main menu</button>
+    <p class="eyebrow"><span></span> YOUR PLACE AT THE BOARD</p>
+    <h2 id="account-title">OWARE account</h2>
+    <p class="account-intro">Create a lasting OWARE identity, return to your account, or sit down as a guest.</p>
+    <p class="account-status" id="account-status" role="status" aria-live="polite">Local play is always available.</p>
+    <article class="account-card" aria-live="polite">
+      <div class="account-profile" id="account-profile" hidden>
+        <img id="account-avatar" alt="" referrerpolicy="no-referrer" hidden>
+        <div class="account-avatar-fallback" id="account-avatar-fallback" aria-hidden="true">✳</div>
+        <div class="account-profile-copy"><strong id="account-name"></strong><span id="account-email"></span></div>
+      </div>
+
+      <div class="account-view" id="account-choice-view">
+        <div class="account-options">
+          <button class="account-option account-option-primary" id="show-create-account" type="button"><span class="account-option-kicker">NEW TO OWARE</span><strong>CREATE ACCOUNT</strong><small>Choose a username and protect your identity</small></button>
+          <button class="account-option" id="show-signin" type="button"><span class="account-option-kicker">WELCOME BACK</span><strong>SIGN IN</strong><small>Return to your OWARE account</small></button>
+          <button class="account-option account-option-guest" id="show-guest-warning" type="button"><span class="account-option-kicker">TAKE A SEAT</span><strong>PLAY AS GUEST</strong><small>Start without registering</small></button>
+        </div>
+      </div>
+
+      <form class="account-view account-form" id="create-account-form" hidden>
+        <button class="account-view-back" data-account-view="choices" type="button">← Account options</button>
+        <p class="account-form-kicker">CREATE YOUR OWARE IDENTITY</p>
+        <label>Unique username<input id="create-username" name="username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" required placeholder="e.g. seedkeeper"><small>3–20 letters, numbers or underscores</small></label>
+        <label>Email address<input id="create-email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="create-password" name="password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Confirm password<input id="create-password-confirm" name="password-confirm" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="restart-button account-submit" type="submit">Create account <span aria-hidden="true">→</span></button>
+        <p class="account-form-note">We’ll send a verification link to your email before the account is ready.</p>
+      </form>
+
+      <form class="account-view account-form" id="signin-form" hidden>
+        <button class="account-view-back" data-account-view="choices" type="button">← Account options</button>
+        <p class="account-form-kicker">WELCOME BACK TO THE BOARD</p>
+        <label>Username or email<input id="signin-identifier" name="identifier" autocomplete="username" required placeholder="Username or email address"></label>
+        <label>Password<input id="signin-password" name="password" type="password" autocomplete="current-password" required></label>
+        <button class="account-text-link" id="show-recovery" type="button">Forgot password?</button>
+        <button class="restart-button account-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+        <div class="account-or"><span></span> OR <span></span></div>
+        <button class="google-signin-button" id="google-signin" type="button"><span class="google-mark" aria-hidden="true">G</span> Continue with Google</button>
+      </form>
+
+      <form class="account-view account-form" id="recovery-form" hidden>
+        <button class="account-view-back" data-account-view="signin" type="button">← Sign in</button>
+        <p class="account-form-kicker">RETURN TO YOUR ACCOUNT</p>
+        <label>Username or email<input id="recovery-identifier" name="identifier" autocomplete="username" required placeholder="Username or email address"></label>
+        <button class="restart-button account-submit" type="submit">Send recovery email <span aria-hidden="true">→</span></button>
+        <p class="account-form-note">If the account is found, we’ll send a password reset link to its email address.</p>
+      </form>
+
+      <div class="account-view account-form" id="guest-upgrade-view" hidden>
+        <p class="account-form-kicker">MAKE YOUR GUEST IDENTITY PERMANENT</p>
+        <p class="account-form-note">Your progress stays on this device. We won’t upload or sync your local game data.</p>
+        <form id="guest-email-form">
+          <label>Unique username<input id="guest-username" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" required placeholder="e.g. seedkeeper"></label>
+          <label>Email address<input id="guest-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <button class="restart-button account-submit" type="submit">Verify email <span aria-hidden="true">→</span></button>
+        </form>
+        <form id="guest-password-form" hidden>
+          <label>Create password<input id="guest-password" type="password" minlength="8" autocomplete="new-password" required></label>
+          <label>Confirm password<input id="guest-password-confirm" type="password" minlength="8" autocomplete="new-password" required></label>
+          <button class="restart-button account-submit" type="submit">Finish account <span aria-hidden="true">→</span></button>
+        </form>
+        <button class="google-signin-button guest-google-link" id="guest-google-link" type="button"><span class="google-mark" aria-hidden="true">G</span> Link Google account</button>
+      </div>
+
+      <form class="account-view account-form" id="new-password-form" hidden>
+        <p class="account-form-kicker">CHOOSE A NEW PASSWORD</p>
+        <label>New password<input id="new-password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <label>Confirm new password<input id="new-password-confirm" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="restart-button account-submit" type="submit">Save password <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="account-view account-signed-in" id="account-signed-in-view" hidden>
+        <p class="account-form-kicker" id="account-kind-label">YOUR OWARE IDENTITY</p>
+        <button class="restart-button" id="show-guest-upgrade" type="button" hidden>Create permanent account <span aria-hidden="true">→</span></button>
+        <button class="quiet-button account-signout" id="account-signout" type="button">Sign out</button>
+      </div>
+      <p class="account-privacy">Authentication is secured by Supabase. Local games and progress stay in this browser.</p>
+    </article>
+  </section>
+
+  <dialog class="guest-warning-dialog" id="guest-warning-dialog" aria-labelledby="guest-warning-title">
+    <div class="guest-warning-mark" aria-hidden="true">!</div>
+    <p class="eyebrow"><span></span> BEFORE YOU CONTINUE</p>
+    <h2 id="guest-warning-title">Guest play</h2>
+    <p class="guest-warning-copy">WARNING: Guest accounts are not permanently protected. You may lose your game progress, match history, rewards and achievements if you clear browser data, change devices, or lose your guest session.</p>
+    <label class="guest-warning-confirm"><input id="guest-warning-checkbox" type="checkbox"> <span>I understand the risk and want to continue as a guest.</span></label>
+    <div class="guest-warning-actions"><button class="quiet-button" id="guest-warning-cancel" type="button">Go back</button><button class="restart-button" id="guest-warning-continue" type="button" disabled>Continue as guest <span aria-hidden="true">→</span></button></div>
+  </dialog>
 
   <section class="utility-screen rewards-screen" id="rewards-screen" hidden aria-labelledby="rewards-title">
     <button class="back-link" id="rewards-back" type="button">← Main menu</button>
@@ -265,6 +360,8 @@
     </section>
   </div>
   <div class="seed-flight-layer" id="seed-flight-layer" aria-hidden="true"></div>
+  <script src="auth-core.js"></script>
   <script src="game.js"></script>
+  <script type="module" src="auth.js"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const game = require('../game.js');
+const auth = require('../auth-core.js');
 
 function memoryStorage(initial = {}) {
   const values = new Map(Object.entries(initial));
@@ -474,6 +475,51 @@ test('daily reward dates validate UTC day boundaries and persist across reloads'
 test('rewards screen is reachable from the menu and returns to it', () => {
   assert.equal(game.transitionScreen('menu', 'rewards'), 'rewards');
   assert.equal(game.transitionScreen('rewards', 'back'), 'menu');
+});
+
+test('account screen is reachable from the menu and returns without changing game routes', () => {
+  assert.equal(game.transitionScreen('menu', 'account'), 'account');
+  assert.equal(game.transitionScreen('account', 'back'), 'menu');
+  assert.equal(game.transitionScreen('menu', 'play'), 'setup');
+});
+
+test('Supabase configuration accepts only a public key and secure project URL', () => {
+  const anon = `header.${Buffer.from(JSON.stringify({ role: 'anon' })).toString('base64url')}.signature`;
+  assert.equal(auth.isConfigured('https://oware.supabase.co', anon), true);
+  assert.equal(auth.isConfigured('http://localhost:54321', 'sb_publishable_test'), true);
+  assert.equal(auth.isConfigured('https://oware.supabase.co', 'sb_secret_do-not-use'), false);
+  const serviceRole = `header.${Buffer.from(JSON.stringify({ role: 'service_role' })).toString('base64url')}.signature`;
+  assert.equal(auth.isConfigured('https://oware.supabase.co', serviceRole), false);
+  assert.equal(auth.isConfigured('http://oware.supabase.co', anon), false);
+  assert.equal(auth.isConfigured('https://example.supabase.co', anon), false);
+});
+
+test('Google profile display data is bounded and avatar URLs must use HTTPS', () => {
+  assert.deepEqual(auth.getProfile({ email: 'player@example.com', user_metadata: { full_name: '  Oware Player  ', avatar_url: 'https://images.example/avatar.png' } }), {
+    name: 'Oware Player', email: 'player@example.com', avatar: 'https://images.example/avatar.png'
+  });
+  assert.equal(auth.getProfile({ email: 'player@example.com', user_metadata: { avatar_url: 'javascript:alert(1)' } }).avatar, '');
+  assert.equal(auth.getProfile(null), null);
+});
+
+test('authentication errors give safe user-facing guidance', () => {
+  assert.match(auth.authErrorMessage(new Error('Provider is not enabled')), /not enabled/i);
+  assert.match(auth.authErrorMessage(null, '?error=access_denied'), /cancelled/i);
+  assert.match(auth.authErrorMessage(new Error('sensitive backend details')), /could not be completed/i);
+});
+
+test('username validation follows the database username constraint', () => {
+  assert.deepEqual(auth.validateUsername(' SeedKeeper_7 '), { ok: true, value: 'seedkeeper_7' });
+  assert.equal(auth.validateUsername('ab').ok, false);
+  assert.equal(auth.validateUsername('two words').ok, false);
+  assert.equal(auth.validateUsername('name-with-dash').ok, false);
+  assert.equal(auth.validateUsername('a'.repeat(21)).ok, false);
+});
+
+test('account password confirmation enforces length and matching values', () => {
+  assert.deepEqual(auth.validatePasswordPair('long-pass-123', 'long-pass-123'), { ok: true });
+  assert.equal(auth.validatePasswordPair('short', 'short').ok, false);
+  assert.equal(auth.validatePasswordPair('long-pass-123', 'different-pass').ok, false);
 });
 
 test('puzzle hints, attempts, daily completion, and challenge totals persist locally', () => {

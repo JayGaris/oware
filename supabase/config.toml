@@ -1,0 +1,4 @@
+[functions.username-auth]
+# This endpoint handles pre-session username login and recovery. Its own
+# allowlist, validation, and database-backed rate limits protect it.
+verify_jwt = false
