@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17120e">
+  <meta name="description" content="Play Oware, the African strategy game. A handcrafted digital board for two players, created by Jason Mgbola Amihere.">
+  <title>OWARE — THE AFRICAN STRATEGY GAME</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-one" aria-hidden="true"></div>
+  <div class="ambient ambient-two" aria-hidden="true"></div>
+  <section class="menu-screen" id="menu-screen" aria-labelledby="menu-title">
+    <div class="menu-crest" aria-hidden="true">✳</div>
+    <p class="eyebrow"><span></span> GHANAIAN OWARE ABAPA <span></span></p>
+    <h1 id="menu-title">OWARE</h1>
+    <div class="menu-attribution" aria-label="Created by Jason Mgbola Amihere"><span>CREATED BY</span><strong>JASON MGBOLA AMIHERE</strong></div>
+    <p class="menu-subtitle">THE AFRICAN STRATEGY GAME</p>
+    <p class="menu-copy">A handcrafted game of foresight, patience and play.</p>
+    <div class="menu-actions">
+      <button class="menu-button menu-primary" id="menu-play" type="button">Play <span aria-hidden="true">→</span></button>
+      <button class="menu-button" id="menu-learn" type="button">Learn to Play</button>
+      <button class="menu-button" id="menu-puzzles" type="button">Strategy puzzles</button>
+      <button class="menu-button" id="menu-statistics" type="button">Statistics</button>
+      <button class="menu-button" id="menu-history" type="button">Match history</button>
+      <button class="menu-button" id="menu-settings" type="button">Settings</button>
+      <button class="menu-button" id="menu-rewards" type="button">Daily rewards</button>
+    </div>
+    <p class="menu-footnote"><span>✳</span> TWO ROWS · FORTY-EIGHT SEEDS · ENDLESS FORESIGHT <span>✳</span></p>
+    <footer class="menu-copyright">© 2026 OWARE. Created by Jason Mgbola Amihere.</footer>
+  </section>
+
+  <section class="utility-screen rewards-screen" id="rewards-screen" hidden aria-labelledby="rewards-title">
+    <button class="back-link" id="rewards-back" type="button">← Main menu</button>
+    <p class="eyebrow"><span></span> THE DAILY HARVEST</p><h2 id="rewards-title">Streaks &amp; treasures</h2>
+    <p class="reward-summary" id="reward-summary" aria-live="polite"></p>
+    <p class="reward-progress" id="reward-progress"></p>
+    <h3>Bead collection</h3><div class="reward-grid" id="bead-collection"></div>
+    <h3>Victory celebrations</h3><div class="reward-grid" id="effect-collection"></div>
+  </section>
+
+  <section class="setup-screen" id="setup-screen" hidden aria-labelledby="setup-title">
+    <button class="back-link" id="setup-back" type="button">← Main menu</button>
+    <p class="eyebrow"><span></span> TAKE YOUR PLACE AT THE BOARD</p>
+    <h2 id="setup-title">Choose your game</h2>
+    <div class="mode-options" role="group" aria-label="Game mode">
+      <button class="mode-card selected" type="button" data-mode="local" aria-pressed="true"><span class="mode-icon" aria-hidden="true">♟ ♟</span><strong>Two players</strong><small>Play together on this device</small></button>
+      <button class="mode-card" type="button" data-mode="computer" aria-pressed="false"><span class="mode-icon" aria-hidden="true">♟ ✳</span><strong>Vs computer</strong><small>Challenge the Oware strategist</small></button>
+    </div>
+    <div class="setup-fields">
+      <label>South player<input id="south-player-input" maxlength="24" autocomplete="given-name" value="Player One"></label>
+      <label id="north-name-field">North player<input id="north-player-input" maxlength="24" autocomplete="off" value="Player Two"></label>
+      <label id="difficulty-field" hidden>AI difficulty<select id="ai-difficulty"><option value="easy">Easy · relaxed</option><option value="medium" selected>Medium · thoughtful</option><option value="hard">Hard · strategic</option></select></label>
+    </div>
+    <p class="setup-note">South sits at the near side and opens the game.</p>
+    <button class="restart-button setup-start" id="start-game" type="button">Begin game <span aria-hidden="true">→</span></button>
+  </section>
+
+  <section class="utility-screen" id="statistics-screen" hidden aria-labelledby="statistics-title">
+    <button class="back-link utility-back" type="button">← Main menu</button>
+    <p class="eyebrow"><span></span> THE HARVEST GATHERED</p><h2 id="statistics-title">Your statistics</h2>
+    <p class="utility-copy" id="statistics-copy">Completed game records will appear here.</p>
+    <div class="statistics-grid"><div><strong id="stat-games">0</strong><span>Games</span></div><div><strong id="stat-wins">0</strong><span>Wins</span></div><div><strong id="stat-losses">0</strong><span>Losses</span></div><div><strong id="stat-draws">0</strong><span>Draws</span></div><div><strong id="stat-captures">0</strong><span>Seeds captured · both seats</span></div><div><strong id="stat-challenges">0</strong><span>Challenges completed</span></div></div>
+    <div class="stat-breakdowns"><div><h3>Two players</h3><p id="stat-local">0 games · 0 wins · 0 losses · 0 draws</p></div><div><h3>Against the computer</h3><p id="stat-computer">0 games · 0 wins · 0 losses · 0 draws</p></div><div><h3>AI difficulty</h3><p id="stat-difficulty">Easy 0–0 · Medium 0–0 · Hard 0–0</p></div></div>
+    <section class="progress-panel" aria-labelledby="progress-title"><h3 id="progress-title">Recent progress</h3><p class="progress-copy" id="progress-copy">Complete games and challenges to see your progress over time.</p><div class="progress-chart" id="progress-chart" role="img" aria-label="Monthly game and challenge progress"></div></section>
+  </section>
+
+  <section class="utility-screen history-screen" id="history-screen" hidden aria-labelledby="history-title">
+    <button class="back-link utility-back" type="button">← Main menu</button>
+    <p class="eyebrow"><span></span> GAMES PLAYED</p><h2 id="history-title">Match history</h2>
+    <p class="utility-copy" id="history-copy">Completed matches are saved on this device.</p>
+    <div class="history-list" id="history-list" aria-live="polite"></div>
+    <button class="quiet-button" id="clear-history" type="button">Clear match history</button>
+  </section>
+
+  <section class="utility-screen puzzle-list-screen" id="puzzles-screen" hidden aria-labelledby="puzzles-title">
+    <button class="back-link" id="puzzles-back" type="button">← Main menu</button>
+    <p class="eyebrow"><span></span> PRACTICE THE PATTERNS</p><h2 id="puzzles-title">Strategy puzzles</h2>
+    <article class="daily-card"><p class="eyebrow">TODAY · UTC <span id="daily-date"></span></p><h3 id="daily-title">Daily challenge</h3><p id="daily-prompt">A new Abapa position each UTC date. Progress is saved on this device.</p><button class="restart-button" id="daily-start" type="button">Play today’s challenge →</button><span class="daily-status" id="daily-status"></span></article>
+    <p class="utility-copy" id="puzzle-progress-copy">Choose a position. All answers are checked by the Oware Abapa engine.</p>
+    <div class="puzzle-list" id="puzzle-list"></div>
+  </section>
+
+  <section class="utility-screen puzzle-play-screen" id="puzzle-play-screen" hidden aria-labelledby="puzzle-play-title">
+    <button class="back-link" id="puzzle-back" type="button">← All puzzles</button>
+    <p class="eyebrow"><span id="puzzle-difficulty">BEGINNER</span> · GHANAIAN OWARE ABAPA</p><h2 id="puzzle-play-title">Solve the position</h2>
+    <p class="puzzle-prompt" id="puzzle-play-prompt"></p>
+    <div class="puzzle-board"><div class="puzzle-row-label">NORTH</div><div class="puzzle-pits" id="puzzle-north-pits" aria-label="North puzzle houses"></div><div class="puzzle-board-mark"><span>← COUNTERCLOCKWISE</span><b>OWARE</b><span>48 SEEDS TOTAL →</span></div><div class="puzzle-pits" id="puzzle-south-pits" aria-label="South puzzle houses"></div><div class="puzzle-row-label">SOUTH · TO MOVE</div></div>
+    <p class="puzzle-feedback" id="puzzle-feedback" role="status" aria-live="polite">Choose a legal highlighted house.</p>
+    <p class="puzzle-hint" id="puzzle-hint" hidden></p>
+    <div class="puzzle-actions"><button class="quiet-button" id="puzzle-hint-button" type="button">Show a hint</button><button class="quiet-button" id="puzzle-retry" type="button">Reset position</button><button class="quiet-button" id="puzzle-back-list" type="button">All puzzles</button></div>
+  </section>
+
+  <section class="utility-screen review-screen" id="review-screen" hidden aria-labelledby="review-title">
+    <button class="back-link" id="review-back" type="button">← Match history</button>
+    <p class="eyebrow"><span></span> MATCH REVIEW</p><h2 id="review-title">Replay the game</h2>
+    <p class="utility-copy" id="review-match-summary"></p>
+    <div class="review-board"><div class="puzzle-row-label">NORTH</div><div class="puzzle-pits" id="review-north-pits" aria-label="North replay houses"></div><div class="puzzle-board-mark"><span id="review-north-score">North · 0 captured</span><b>OWARE</b><span id="review-south-score">South · 0 captured</span></div><div class="puzzle-pits" id="review-south-pits" aria-label="South replay houses"></div><div class="puzzle-row-label" id="review-turn">Starting position</div></div>
+    <div class="review-controls"><button class="quiet-button" id="review-previous" type="button">← Previous move</button><span id="review-step">Starting position</span><button class="quiet-button" id="review-next" type="button">Next move →</button></div>
+    <article class="review-analysis"><h3 id="review-analysis-title">Match result</h3><p id="review-analysis-copy"></p><ul id="review-analysis-list"></ul></article>
+    <div class="review-stats" id="review-stats"></div>
+  </section>
+
+  <section class="utility-screen" id="settings-screen" hidden aria-labelledby="settings-title">
+    <button class="back-link utility-back" type="button">← Main menu</button>
+    <p class="eyebrow"><span></span> MAKE THE BOARD YOURS</p><h2 id="settings-title">Settings</h2>
+    <label class="setting-row" for="motion-setting"><span><strong>Seed movement</strong><small>Animate seeds as they arrive in each pit</small></span><input id="motion-setting" type="checkbox" checked></label>
+    <label class="setting-row" for="sowing-speed"><span><strong>Sowing speed</strong><small>Choose how quickly each seed travels</small></span><select id="sowing-speed"><option value="slow">Slow</option><option value="normal" selected>Normal</option><option value="fast">Fast</option></select></label>
+    <label class="setting-row" for="sfx-setting"><span><strong>Sound effects</strong><small>Move, capture and interface sounds</small></span><input id="sfx-setting" type="checkbox" checked></label>
+    <label class="volume-row" for="sfx-volume"><span>Sound-effect volume <output id="sfx-volume-value">32%</output></span><input id="sfx-volume" type="range" min="0" max="1" step="0.01" value="0.32"></label>
+    <label class="setting-row" for="music-setting"><span><strong>Instrumental music</strong><small>Original, softly synthesized music · off by default</small></span><input id="music-setting" type="checkbox"></label>
+    <label class="volume-row" for="music-volume"><span>Music volume <output id="music-volume-value">18%</output></span><input id="music-volume" type="range" min="0" max="1" step="0.01" value="0.18"></label>
+    <p class="utility-note">Music starts only when enabled. Your device’s reduced-motion preference is always respected.</p>
+  </section>
+
+  <section class="tutorial-screen" id="tutorial-screen" hidden aria-labelledby="tutorial-title">
+    <button class="back-link" id="tutorial-menu" type="button">← Main menu</button>
+    <div class="tutorial-heading"><p class="eyebrow"><span></span> LEARN THE WAY OF THE BOARD</p><span class="tutorial-progress" id="tutorial-progress">LESSON 1 OF 7</span></div>
+    <div class="tutorial-progress-track" aria-hidden="true"><span id="tutorial-progress-fill"></span></div>
+    <h2 id="tutorial-title">Meet the board</h2>
+    <div class="tutorial-layout">
+      <div class="tutorial-board-wrap" id="tutorial-board-wrap">
+        <div class="tutorial-scoreline"><span>North <strong id="tutorial-north-score">00</strong><span class="tutorial-score-seeds" id="tutorial-north-score-seeds" aria-hidden="true"></span></span><span id="tutorial-turn">South opens</span><span>South <strong id="tutorial-south-score">00</strong><span class="tutorial-score-seeds" id="tutorial-south-score-seeds" aria-hidden="true"></span></span></div>
+        <div class="tutorial-board">
+          <div class="tutorial-row-label">NORTH · OPPONENT’S SIX HOUSES</div>
+          <div class="tutorial-pits" id="tutorial-north-pits" aria-label="North practice pits"></div>
+          <div class="tutorial-board-mark"><span>← COUNTERCLOCKWISE SOWING</span><b>OWARE</b><span>12 HOUSES · 48 SEEDS →</span></div>
+          <div class="tutorial-pits" id="tutorial-south-pits" aria-label="South practice pits"></div>
+          <div class="tutorial-row-label tutorial-south-label">SOUTH · YOUR SIX HOUSES</div>
+        </div>
+        <p class="tutorial-feedback" id="tutorial-feedback" role="status" aria-live="polite">Explore the houses, then continue.</p>
+      </div>
+      <aside class="tutorial-guide" aria-label="Lesson instructions">
+        <p class="tutorial-kicker" id="tutorial-kicker">THE BOARD</p>
+        <p class="tutorial-copy" id="tutorial-copy"></p>
+        <p class="tutorial-prompt" id="tutorial-prompt"></p>
+        <div class="tutorial-actions">
+          <button class="quiet-button" id="tutorial-demo" type="button">Watch demonstration</button>
+          <button class="quiet-button" id="tutorial-ending-draw" type="button" hidden>Demonstrate a cycle draw</button>
+          <button class="quiet-button" id="tutorial-restart" type="button">Restart lesson</button>
+        </div>
+      </aside>
+    </div>
+    <div class="tutorial-controls">
+      <button class="quiet-button" id="tutorial-previous" type="button" disabled>← Back</button>
+      <button class="quiet-button" id="tutorial-skip" type="button">Skip lesson</button>
+      <button class="restart-button" id="tutorial-next" type="button">Next lesson →</button>
+    </div>
+    <section class="tutorial-completion" id="tutorial-completion" hidden aria-labelledby="tutorial-complete-title">
+      <p class="tutorial-kicker">THE WAY OF THE BOARD</p><h2 id="tutorial-complete-title">The board is yours.</h2>
+      <p>You’ve learned the houses, sowing, captures, feeding and how a game is scored. Every practice move followed the same rules as a match.</p>
+      <button class="restart-button" id="tutorial-practice" type="button">Practice against the computer →</button>
+      <button class="quiet-button" id="tutorial-finish-menu" type="button">Return to the main menu</button>
+    </section>
+  </section>
+
+  <div id="game-app" hidden>
+  <header class="masthead">
+    <a class="wordmark" id="home-link" href="#top" aria-label="Return to Oware main menu"><span class="wordmark-mark">O</span> OWARE</a>
+    <div class="masthead-note"><span class="live-dot"></span> A Ghanaian game of foresight</div>
+    <a class="header-rules" href="#how-to-play">How to play <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> GHANAIAN OWARE ABAPA</p>
+        <h1 id="page-title">OWARE <span>— THE AFRICAN<br class="desktop-break"> STRATEGY GAME</span></h1>
+        <p class="hero-description">A game of patience, pattern and possibility.<br class="desktop-break"> Take your place at the board.</p>
+      </div>
+      <div class="hero-ornament" aria-hidden="true"><span>✳</span><i></i><span>✳</span></div>
+    </section>
+
+    <section class="game-shell" id="game-shell" aria-label="Oware game">
+      <div class="game-toolbar">
+    <div class="turn-status" id="turn-status" aria-live="polite">
+          <span class="turn-icon" id="turn-icon" aria-hidden="true">◆</span>
+          <div><span class="toolbar-label">NOW PLAYING</span><strong id="turn-text">South's turn</strong></div>
+        </div>
+        <div class="toolbar-actions">
+          <button class="quiet-button cycle-button" id="cycle-button" type="button" aria-label="End repeating cycle by agreement" title="End a repeating game by agreement">End cycle</button>
+          <button class="quiet-button" id="coach-button" type="button" aria-pressed="false">Coach a move</button>
+          <button class="quiet-button" id="rules-button" type="button"><span class="button-symbol">?</span> Rules</button>
+          <button class="restart-button" id="restart-button" type="button"><span aria-hidden="true">↻</span> Restart</button>
+        </div>
+      </div>
+
+      <div class="score-line" aria-label="Current scores">
+        <div class="player-score south-score" id="south-score-card">
+          <span class="score-marker" aria-hidden="true"></span>
+          <div><span class="player-label">SOUTH <small id="south-player-kind">· PLAYER ONE</small></span><strong id="south-score">00</strong><span class="score-caption">seeds captured</span><span class="player-name" id="south-player-name">Player One</span></div>
+        </div>
+        <div class="score-center"><span class="score-divider"></span><span>THE HARVEST</span><span class="score-divider"></span></div>
+        <div class="player-score north-score" id="north-score-card">
+          <span class="score-marker" aria-hidden="true"></span>
+          <div><span class="player-label">NORTH <small id="north-player-kind">· PLAYER TWO</small></span><strong id="north-score">00</strong><span class="score-caption">seeds captured</span><span class="player-name" id="north-player-name">Player Two</span></div>
+        </div>
+      </div>
+
+      <div class="board-stage">
+        <div class="board-frame">
+          <div class="board-inlay">
+            <div class="board-label board-label-north"><span class="label-rosette" aria-hidden="true">✳</span> NORTH <span class="label-rule"></span> PLAYER TWO</div>
+            <div class="pit-row north-row" id="north-pits" aria-label="North's pits"></div>
+            <div class="board-spine" aria-hidden="true"><span></span><i>OWARE</i><span></span></div>
+            <div class="pit-row south-row" id="south-pits" aria-label="South's pits"></div>
+            <div class="board-label board-label-south"><span class="label-rosette" aria-hidden="true">✳</span> SOUTH <span class="label-rule"></span> PLAYER ONE</div>
+          </div>
+          <div class="board-foot" aria-hidden="true"><span></span><i></i><span></span></div>
+        </div>
+      </div>
+      <div id="game-message" class="game-message" role="status" aria-live="polite">Select a highlighted pit on your side to sow.</div>
+      <section class="coach-panel" id="coach-panel" hidden aria-labelledby="coach-title"><div class="coach-heading"><h3 id="coach-title">Move coach</h3><span id="coach-method">Two-ply Abapa engine check</span></div><p id="coach-copy" role="status" aria-live="polite">Choose a highlighted house to compare its consequences.</p><ul id="coach-consequences"></ul><div class="coach-alternatives" id="coach-alternatives"></div><div class="coach-actions"><button class="restart-button" id="coach-play" type="button" disabled>Play selected move</button><button class="quiet-button" id="coach-close" type="button">Close coach</button></div></section>
+      <div class="board-legend"><span class="legend-item"><i class="legend-ring"></i> Selectable pit</span><span class="legend-separator">·</span><span>Tap or use arrow keys to choose a pit</span></div>
+    </section>
+
+    <section class="how-section" id="how-to-play" aria-labelledby="how-title">
+      <div class="section-heading">
+        <div><p class="eyebrow"><span></span> THE WAY OF THE BOARD</p><h2 id="how-title">How to play <em>Oware</em></h2></div>
+        <p class="section-intro">Two players. Forty-eight seeds. A little foresight goes a long way.</p>
+      </div>
+      <div class="how-grid">
+        <div class="how-board-card">
+          <div class="mini-board" aria-label="Diagram of a twelve pit Oware board, with six pits per player">
+            <div class="mini-player mini-north">NORTH <span>← sow this way</span></div>
+            <div class="mini-pits mini-north-pits" aria-hidden="true"><i>4</i><i>4</i><i>4</i><i>4</i><i>4</i><i>4</i></div>
+            <div class="mini-seeds-total"><span>48</span> seeds · 12 pits</div>
+            <div class="mini-pits mini-south-pits" aria-hidden="true"><i>4</i><i>4</i><i>4</i><i>4</i><i>4</i><i>4</i></div>
+            <div class="mini-player mini-south">SOUTH <span>sow this way →</span></div>
+          </div>
+          <p class="diagram-caption">At the start, each of the 12 pits holds 4 seeds.</p>
+        </div>
+        <div class="rule-cards">
+          <article class="rule-card"><span class="rule-number">01</span><div><h3>The aim</h3><p>Capture more seeds than your opponent. The first player to capture 25 wins; 24 each is a draw.</p></div></article>
+          <article class="rule-card"><span class="rule-number">02</span><div><h3>Choose and sow</h3><p>On your turn, choose any non-empty pit on your own side. Pick up all its seeds and drop them one by one into the following pits, moving counterclockwise. If you have 12 or more seeds, skip the pit you started from when you come around to it.</p></div></article>
+          <article class="rule-card"><span class="rule-number">03</span><div><h3>Capture a harvest</h3><p>If your final seed lands in an opponent's pit and makes exactly 2 or 3 seeds there, capture that pit. Keep capturing backward through adjacent opponent pits that also hold 2 or 3.</p></div></article>
+          <article class="rule-card"><span class="rule-number">04</span><div><h3>Feed your opponent</h3><p>If the opponent has no seeds, you must make a move that gives them seeds if you can. A capture that would take all seeds from their side is void: you keep the move, but capture nothing.</p></div></article>
+          <article class="rule-card"><span class="rule-number">05</span><div><h3>Game over</h3><p>Reach 25 captured seeds to win; 24 each is a draw. If no move can feed an empty side, the game ends and each player takes seeds left on their own side. Players may agree to end a repeating cycle with the same count.</p></div></article>
+        </div>
+      </div>
+      <aside class="rules-note"><span class="note-star" aria-hidden="true">✳</span><p><strong>A note on the rules.</strong> This game follows the <a href="https://www.oware.org/abapa.asp" target="_blank" rel="noreferrer">Oware Society's Abapa rules</a>. The Society says players may agree to end a repeating cycle, but does not define automatic repetition detection; use <em>End cycle</em> only when both players agree. It does not specify the final seed award if feeding is impossible; this game awards seeds to the side they occupy. The Society says players decide who starts by agreement or coin toss; this digital game uses South as its opening seat. The <a href="https://books.google.com/books/about/Rules_for_Playing_Oware.html?id=A0PvAAAAMAAJ" target="_blank" rel="noreferrer">1992 Agudoawu Abapa rulebook</a> is catalogued by Google Books, which exposes bibliographic details and snippets rather than the full text.</p></aside>
+      <div class="creator-line"><span>CREATED BY</span><strong>Jason Mgbola Amihere</strong><span class="creator-flourish">✳</span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><span>OWARE <i>·</i> A GAME OF STRATEGY</span><span>CRAFTED FOR THE LOVE OF THE GAME</span></footer>
+  </div>
+
+  <div class="victory-backdrop" id="victory-backdrop" hidden>
+    <section class="victory-card" role="dialog" aria-modal="true" aria-labelledby="victory-title">
+      <span class="victory-emblem" aria-hidden="true">✳</span>
+      <p class="eyebrow">THE HARVEST IS GATHERED</p>
+      <h2 id="victory-title">South wins.</h2>
+      <p id="victory-copy">A game well played.</p>
+      <button class="restart-button victory-restart" id="victory-restart" type="button">Play again <span aria-hidden="true">↻</span></button>
+      <button class="quiet-button result-menu" id="victory-review" type="button">Review this match</button>
+      <button class="quiet-button result-menu" id="result-menu" type="button">Return to main menu</button>
+    </section>
+  </div>
+  <div class="seed-flight-layer" id="seed-flight-layer" aria-hidden="true"></div>
+  <script src="game.js"></script>
+</body>
+</html>
