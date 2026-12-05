@@ -1527,6 +1527,24 @@
 
   addReviewBoardRows();
 
+  const welcomeScreen = document.getElementById('welcome-screen');
+  const openWelcomeAccount = (view) => {
+    welcomeScreen.hidden = true;
+    document.getElementById('menu-screen').hidden = true;
+    document.getElementById('account-screen').hidden = false;
+    const choice = document.getElementById(view === 'signin' ? 'show-signin' : 'show-create-account');
+    choice.click();
+    document.getElementById(view === 'signin' ? 'signin-identifier' : 'create-username').focus();
+  };
+  document.getElementById('welcome-signin').addEventListener('click', () => openWelcomeAccount('signin'));
+  document.getElementById('welcome-create-account').addEventListener('click', () => openWelcomeAccount('create'));
+  document.getElementById('welcome-guest').addEventListener('click', () => {
+    document.getElementById('show-guest-warning').click();
+  });
+  document.getElementById('guest-warning-continue').addEventListener('click', () => {
+    welcomeScreen.hidden = true;
+  });
+
   document.getElementById('menu-play').addEventListener('click', () => activateScreen('setup-screen', 'play'));
   document.getElementById('menu-puzzles').addEventListener('click', () => activateScreen('puzzles-screen', 'puzzles'));
   document.getElementById('puzzles-back').addEventListener('click', () => activateScreen('menu-screen', 'back'));

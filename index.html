@@ -13,11 +13,37 @@
 <body>
   <div class="ambient ambient-one" aria-hidden="true"></div>
   <div class="ambient ambient-two" aria-hidden="true"></div>
-  <section class="menu-screen" id="menu-screen" aria-labelledby="menu-title">
+  <section class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title">
+    <div class="welcome-frame" aria-hidden="true"><span>✳</span><span>✳</span><span>✳</span><span>✳</span></div>
+    <div class="welcome-backdrop-board" aria-hidden="true">
+      <div class="welcome-backdrop-row"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="welcome-backdrop-spine"><span></span><b>OWARE · ABAPA</b><span></span></div>
+      <div class="welcome-backdrop-row"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="welcome-glass">
+      <p class="welcome-eyebrow"><span></span> GHANAIAN OWARE ABAPA <span></span></p>
+      <h1 id="welcome-title">OWARE</h1>
+      <p class="welcome-subtitle">THE AFRICAN STRATEGY GAME</p>
+      <div class="welcome-board" role="img" aria-label="A carved wooden Oware board with two rows of six seed-filled houses">
+        <div class="welcome-board-row" aria-hidden="true"><i>••</i><i>•••</i><i>••</i><i>•••</i><i>••</i><i>•••</i></div>
+        <div class="welcome-board-spine" aria-hidden="true"><span></span><b>OWARE · ABAPA</b><span></span></div>
+        <div class="welcome-board-row" aria-hidden="true"><i>•••</i><i>••</i><i>•••</i><i>••</i><i>•••</i><i>••</i></div>
+      </div>
+      <p class="welcome-invitation">Take your place at the board.</p>
+      <div class="welcome-actions" aria-label="Choose how to continue">
+        <button class="welcome-button welcome-signin" id="welcome-signin" type="button">Sign in <span aria-hidden="true">→</span></button>
+        <button class="welcome-button welcome-create" id="welcome-create-account" type="button">Create account <span aria-hidden="true">→</span></button>
+        <button class="welcome-button welcome-guest" id="welcome-guest" type="button">Continue as guest <span aria-hidden="true">→</span></button>
+      </div>
+      <p class="welcome-footer">A GAME OF FORESIGHT · PATIENCE · PLAY</p>
+    </div>
+  </section>
+
+  <section class="menu-screen" id="menu-screen" hidden aria-labelledby="menu-title">
     <div class="menu-crest" aria-hidden="true">✳</div>
     <p class="eyebrow"><span></span> GHANAIAN OWARE ABAPA <span></span></p>
     <h1 id="menu-title">OWARE</h1>
-    <div class="menu-attribution" aria-label="Created by Jason Mgbola Amihere"><span>CREATED BY</span><strong>JASON MGBOLA AMIHERE</strong></div>
+    <div class="menu-attribution" aria-label="Created by Jason Amihere"><span>CREATED BY</span><strong>JASON AMIHERE</strong></div>
     <p class="menu-subtitle">THE AFRICAN STRATEGY GAME</p>
     <p class="menu-copy">A handcrafted game of foresight, patience and play.</p>
     <div class="menu-actions">
@@ -121,9 +147,9 @@
     <div class="guest-warning-mark" aria-hidden="true">!</div>
     <p class="eyebrow"><span></span> BEFORE YOU CONTINUE</p>
     <h2 id="guest-warning-title">Guest play</h2>
-    <p class="guest-warning-copy">WARNING: Guest accounts are not permanently protected. You may lose your game progress, match history, rewards and achievements if you clear browser data, change devices, or lose your guest session.</p>
+    <p class="guest-warning-copy"><strong>Your progress will not be saved.</strong><br><br>You are browsing as a guest. Your game progress, match history and other guest activity will not be saved to a permanent account.</p>
     <label class="guest-warning-confirm"><input id="guest-warning-checkbox" type="checkbox"> <span>I understand the risk and want to continue as a guest.</span></label>
-    <div class="guest-warning-actions"><button class="quiet-button" id="guest-warning-cancel" type="button">Go back</button><button class="restart-button" id="guest-warning-continue" type="button" disabled>Continue as guest <span aria-hidden="true">→</span></button></div>
+    <div class="guest-warning-actions"><button class="quiet-button" id="guest-warning-cancel" type="button">Cancel</button><button class="restart-button" id="guest-warning-continue" type="button" disabled>Continue as guest <span aria-hidden="true">→</span></button></div>
   </dialog>
 
   <section class="utility-screen rewards-screen" id="rewards-screen" hidden aria-labelledby="rewards-title">
