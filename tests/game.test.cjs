@@ -424,6 +424,58 @@ test('daily challenge selection is stable for a UTC date and changes on the next
   assert.equal(first.puzzle.id, first.puzzleId);
 });
 
+test('daily rewards credit consecutive UTC dates and unlock streak milestones', () => {
+  const storage = memoryStorage();
+  const first = game.recordDailyReward(storage, '2026-12-05');
+  const second = game.recordDailyReward(storage, '2026-12-06');
+  const third = game.recordDailyReward(storage, '2026-12-07');
+  assert.equal(first.ok, true);
+  assert.equal(second.state.currentStreak, 2);
+  assert.equal(third.state.currentStreak, 3);
+  assert.equal(third.state.longestStreak, 3);
+  assert.ok(third.state.unlockedBeads.includes('bronze'));
+  assert.equal(third.state.totalCompleted, 3);
+});
+
+test('a missing UTC day restarts the current streak and preserves the longest', () => {
+  const storage = memoryStorage();
+  game.recordDailyReward(storage, '2026-12-01');
+  game.recordDailyReward(storage, '2026-12-02');
+  game.recordDailyReward(storage, '2026-12-04');
+  const state = game.readRewards(storage);
+  assert.equal(state.currentStreak, 1);
+  assert.equal(state.longestStreak, 2);
+  assert.equal(state.totalCompleted, 3);
+});
+
+test('daily reward credit is idempotent for duplicate completion on the same UTC date', () => {
+  const storage = memoryStorage();
+  game.recordDailyReward(storage, '2026-12-05');
+  const duplicate = game.recordDailyReward(storage, '2026-12-05');
+  assert.equal(duplicate.ok, true);
+  assert.equal(duplicate.duplicate, true);
+  assert.equal(duplicate.state.currentStreak, 1);
+  assert.equal(duplicate.state.totalCompleted, 1);
+});
+
+test('daily reward dates validate UTC day boundaries and persist across reloads', () => {
+  const storage = memoryStorage();
+  assert.equal(game.recordDailyReward(storage, '2026-02-30').ok, false);
+  assert.equal(game.recordDailyReward(storage, '2026-12-05T23:59:59-01:00').ok, false);
+  game.recordDailyReward(storage, '2026-12-05');
+  game.recordDailyReward(storage, '2026-12-06');
+  const restored = game.readRewards(storage);
+  assert.equal(restored.lastCompletedDate, '2026-12-06');
+  assert.equal(restored.currentStreak, 2);
+  assert.equal(restored.longestStreak, 2);
+  assert.deepEqual(restored.creditedDates, ['2026-12-05', '2026-12-06']);
+});
+
+test('rewards screen is reachable from the menu and returns to it', () => {
+  assert.equal(game.transitionScreen('menu', 'rewards'), 'rewards');
+  assert.equal(game.transitionScreen('rewards', 'back'), 'menu');
+});
+
 test('puzzle hints, attempts, daily completion, and challenge totals persist locally', () => {
   const storage = memoryStorage();
   const puzzle = game.getPuzzle('single-harvest');

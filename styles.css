@@ -51,6 +51,29 @@ button.puzzle-pit{cursor:pointer}.puzzle-pit.puzzle-legal{outline:2px solid #dab
 .review-pit{cursor:default;border-color:#a87645}.review-pit.review-last-move{outline:2px solid #e3c47f;outline-offset:2px}
 .review-controls{width:min(100%,760px);justify-content:space-between;color:#c5ae81;font-size:10px}.review-analysis{margin-top:12px}.review-analysis ul,.coach-panel ul{margin:8px 0 0;padding-left:20px;color:#c8b795;font-size:10px;line-height:1.7}.review-stats{width:min(100%,720px);padding:12px;color:#d2bd97;text-align:center;font-size:10px}
 .history-review{margin-top:8px}
+.rewards-screen{justify-content:flex-start;overflow:auto}
+.rewards-screen>h3{width:min(100%,760px);margin:18px 0 2px;color:#ead8b6;font:500 20px var(--serif);text-align:left}
+.reward-summary,.reward-progress{width:min(100%,760px);margin:4px 0;color:#d2bd97;font-size:12px;line-height:1.65}
+.reward-progress{color:#c6a66c}
+.reward-calendar-panel{width:min(100%,760px);margin:12px 0;padding:16px;border:1px solid #c6a66c36;background:linear-gradient(145deg,#261e17,#1c1611);text-align:left}
+.reward-calendar-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.reward-calendar-heading h3{margin:0;color:#ead8b6;font:500 18px var(--serif)}.reward-calendar-heading>span{color:#c6a66c;font-size:10px}
+.reward-last-daily{margin:9px 0;color:#b9a687;font-size:10px;line-height:1.5}
+.reward-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.reward-weekday,.reward-day{min-height:34px;display:grid;place-items:center;color:#b9a687;font-size:10px}
+.reward-weekday{min-height:22px;color:#8e7c62;font-size:8px;text-transform:uppercase}
+.reward-day{border:1px solid #c6a66c20;background:#ffffff04;border-radius:3px}
+.reward-day.is-complete{border-color:#b99b62;background:linear-gradient(145deg,#80613b,#4e3a26);color:#fff0c9;box-shadow:inset 0 1px #fff3}
+.reward-day.is-outside{border-color:transparent;background:transparent}
+.reward-milestones{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.reward-milestone{padding:6px 8px;border:1px solid #c6a66c28;color:#9d8d73;font-size:9px}
+.reward-milestone.is-achieved{border-color:#c6a66c70;color:#ebd49f;background:#c6a66c0d}
+.reward-grid{width:min(100%,760px);display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px}
+.reward-card{min-height:120px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px;border:1px solid #c6a66c36;background:linear-gradient(145deg,#261e17,#1c1611);color:#a99a80;font-size:10px}
+.reward-card.is-unlocked{border-color:#c6a66c80;color:#dec99d}.reward-card strong{font:500 13px var(--serif);text-align:center}.reward-card button{min-height:30px;padding:0 13px;border:1px solid #c6a66c70;background:#342719;color:#e5cf9c;font-size:9px}
+.reward-swatch{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#eed5a2,#895c32 60%,#291a10);box-shadow:inset 1px 2px 3px #fff7,0 2px 6px #0008}
+.bead-polished-gold{background:radial-gradient(circle at 30% 25%,#fff1b9,#c99b44 55%,#58390e)}.bead-emerald{background:radial-gradient(circle at 30% 25%,#c5e3ad,#31824f 55%,#102a1a)}.bead-royal-purple{background:radial-gradient(circle at 30% 25%,#d9b4e9,#703d89 55%,#261531)}.bead-obsidian{background:radial-gradient(circle at 30% 25%,#8a8274,#252321 55%,#080807)}.bead-legendary-african-gold{background:radial-gradient(circle at 30% 25%,#fff4bf,#d9a737 42%,#6d4310)}
+.effect-swatch{border-radius:5px;background:radial-gradient(circle,#ffe6a1,#b67a25 48%,#302014)}.effect-emerald-glow{background:radial-gradient(circle,#c6edb0,#3c9a5b 48%,#16291a)}.effect-royal-gold{background:radial-gradient(circle,#fff0b0,#d3a63b 48%,#443015)}.effect-legendary-fireworks{background:radial-gradient(circle at 25% 25%,#ffe59c,#c86e42 40%,#563b76 74%)}
+@media(max-width:560px){.rewards-screen{padding-top:78px}.reward-calendar-panel{padding:12px}.reward-day{min-height:32px}.reward-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .coach-panel{margin:12px auto 4px;padding:14px 16px;max-width:720px;border:1px solid #d0ad7277;background:linear-gradient(145deg,#302319,#1d1711);box-shadow:inset 0 1px #fff1}
 .coach-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px}.coach-heading h3{margin:0;color:#ead8b6;font:500 18px var(--serif)}.coach-heading span,.coach-alt-label{color:#a99573;font-size:9px;line-height:1.5}
 .coach-panel>p{margin:7px 0;color:#d8c6a8;font-size:11px;line-height:1.6}.coach-panel li{margin:3px 0}.coach-alternatives{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}.coach-alternatives .coach-alt-label{width:100%;margin:0}.coach-actions{display:flex;gap:8px;margin-top:12px}.coach-actions button:disabled{opacity:.45;cursor:default}

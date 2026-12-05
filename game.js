@@ -17,13 +17,13 @@
     try {
       const old = JSON.parse(storage.getItem(REWARDS_KEY) || 'null');
       if (!old || old.version !== 1) return base;
-      const dates = Array.isArray(old.creditedDates) ? old.creditedDates.filter((d) => /^\\d{4}-\\d{2}-\\d{2}$/.test(d)).sort() : [];
+      const dates = Array.isArray(old.creditedDates) ? [...new Set(old.creditedDates.filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && !Number.isNaN(Date.parse(`${d}T00:00:00Z`)) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d))].sort() : [];
       return { ...base, creditedDates: [...new Set(dates)], lastCompletedDate: dates.at(-1) || null, totalCompleted: Math.max(Number(old.totalCompleted) || 0, new Set(dates).size), currentStreak: Math.max(0, Number(old.currentStreak) || 0), longestStreak: Math.max(0, Number(old.longestStreak) || 0), unlockedBeads: [...new Set(['bronze', ...(old.unlockedBeads || []).filter((x) => BEAD_DESIGNS.includes(x))])], unlockedEffects: [...new Set((old.unlockedEffects || []).filter((x) => VICTORY_EFFECTS.includes(x)))], equippedBead: (old.unlockedBeads || []).includes(old.equippedBead) ? old.equippedBead : 'bronze', equippedEffect: (old.unlockedEffects || []).includes(old.equippedEffect) ? old.equippedEffect : null, claimedMilestones: [...new Set((old.claimedMilestones || []).filter(Number.isInteger))] };
     } catch (_) { return base; }
   }
   function writeRewards(storage, state) { try { storage.setItem(REWARDS_KEY, JSON.stringify({ ...state, version: 1 })); return true; } catch (_) { return false; } }
   function recordDailyReward(storage, date) {
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(date) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date) return { ok: false, duplicate: false };
+    if (typeof date !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`)) || new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) !== date) return { ok: false, duplicate: false };
     const state = readRewards(storage);
     if (state.creditedDates.includes(date) || (state.lastCompletedDate && date <= state.lastCompletedDate)) return { ok: true, duplicate: true, state };
     const previous = state.lastCompletedDate;
@@ -495,12 +495,13 @@
   }
 
   const screenRoutes = {
-    menu: { play: 'setup', statistics: 'statistics', history: 'history', settings: 'settings', puzzles: 'puzzles', learn: 'tutorial' },
+    menu: { play: 'setup', statistics: 'statistics', history: 'history', settings: 'settings', puzzles: 'puzzles', rewards: 'rewards', learn: 'tutorial' },
     setup: { back: 'menu', start: 'game' },
     game: { menu: 'menu', review: 'review' },
     statistics: { back: 'menu' },
     history: { back: 'menu', review: 'review' },
     settings: { back: 'menu' },
+    rewards: { back: 'menu' },
     tutorial: { back: 'menu', start: 'game', practice: 'setup' },
     puzzles: { back: 'menu', play: 'puzzle' },
     puzzle: { back: 'puzzles' },
@@ -1252,10 +1253,53 @@
   }
 
   function renderRewards() {
-    const s = readRewards(browserStorage());
-    const next = REWARD_MILESTONES.find((m) => m.days > s.currentStreak);
-    document.getElementById('reward-summary').textContent = `Current streak: ${s.currentStreak} days · Longest: ${s.longestStreak} days · Daily challenges completed: ${s.totalCompleted}. UTC dates are used.`;
-    document.getElementById('reward-progress').textContent = next ? `${s.currentStreak}/${next.days} days to the next reward${next.bead ? ` · ${next.bead}` : ''}${next.effect ? ` and ${next.effect}` : ''}` : 'Every streak milestone reached.';
+    const storage = browserStorage();
+    const s = readRewards(storage);
+    const puzzleProgress = readPuzzleProgress(storage);
+    const today = new Date().toISOString().slice(0, 10);
+    const daysSinceLast = s.lastCompletedDate ? (Date.parse(`${today}T00:00:00Z`) - Date.parse(`${s.lastCompletedDate}T00:00:00Z`)) / 86400000 : Infinity;
+    const currentStreak = daysSinceLast <= 1 ? s.currentStreak : 0;
+    const next = REWARD_MILESTONES.find((m) => m.days > currentStreak);
+    document.getElementById('reward-summary').textContent = `Current streak: ${currentStreak} days · Longest: ${s.longestStreak} days · Daily challenges completed: ${s.totalCompleted}. UTC dates are used.`;
+    document.getElementById('reward-progress').textContent = next ? `${currentStreak}/${next.days} days to the next reward${next.bead ? ` · ${next.bead}` : ''}${next.effect ? ` and ${next.effect}` : ''}` : 'Every streak milestone reached.';
+    const lastDaily = s.lastCompletedDate && puzzleProgress.daily[s.lastCompletedDate];
+    const lastDailyName = lastDaily && getPuzzle(lastDaily.puzzleId);
+    document.getElementById('reward-last-daily').textContent = s.lastCompletedDate
+      ? `Last completed daily challenge: ${lastDailyName ? lastDailyName.title : 'Daily challenge'} · ${s.lastCompletedDate} UTC`
+      : 'Last completed daily challenge: none yet';
+    const now = new Date();
+    const year = now.getUTCFullYear();
+    const month = now.getUTCMonth();
+    document.getElementById('reward-calendar-month').textContent = new Date(Date.UTC(year, month, 1)).toLocaleDateString('en', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    const calendar = document.getElementById('reward-calendar');
+    calendar.replaceChildren();
+    ['M', 'T', 'W', 'T', 'F', 'S', 'S'].forEach((day) => {
+      const label = document.createElement('span'); label.className = 'reward-weekday'; label.setAttribute('role', 'columnheader'); label.textContent = day; calendar.appendChild(label);
+    });
+    const firstWeekday = (new Date(Date.UTC(year, month, 1)).getUTCDay() + 6) % 7;
+    for (let blank = 0; blank < firstWeekday; blank += 1) {
+      const spacer = document.createElement('span'); spacer.className = 'reward-day is-outside'; spacer.setAttribute('aria-hidden', 'true'); calendar.appendChild(spacer);
+    }
+    const daysInMonth = new Date(Date.UTC(year, month + 1, 0)).getUTCDate();
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const cell = document.createElement('span');
+      const complete = s.creditedDates.includes(dateKey);
+      cell.className = `reward-day${complete ? ' is-complete' : ''}`;
+      cell.setAttribute('role', 'gridcell');
+      cell.setAttribute('aria-label', `${dateKey}${complete ? ', daily challenge completed' : ''}`);
+      cell.textContent = String(day);
+      calendar.appendChild(cell);
+    }
+    const milestones = document.getElementById('reward-milestones');
+    milestones.replaceChildren();
+    REWARD_MILESTONES.forEach((milestone) => {
+      const item = document.createElement('span');
+      const achieved = s.claimedMilestones.includes(milestone.days);
+      item.className = `reward-milestone${achieved ? ' is-achieved' : ''}`;
+      item.textContent = `${achieved ? '✓' : '◇'} ${milestone.days} days · ${[milestone.bead, milestone.effect].filter(Boolean).join(' + ')}`;
+      milestones.appendChild(item);
+    });
     const cards = (ids, unlocked, equipped, type, labels) => ids.map((id) => {
       const have = unlocked.includes(id); const active = equipped === id;
       return `<article class="reward-card ${have ? 'is-unlocked' : 'is-locked'}"><span class="reward-swatch ${type}-${id}" aria-hidden="true"></span><strong>${labels[id]}</strong><span>${have ? active ? 'Equipped' : 'Unlocked' : 'Locked'}</span>${have ? `<button type="button" data-equip="${type}:${id}" ${active ? 'disabled' : ''}>${active ? 'Equipped' : 'Equip'}</button>` : ''}</article>`;
